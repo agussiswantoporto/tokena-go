@@ -8,8 +8,8 @@ import (
 	"testing"
 )
 
-// golden.json dibuat dari paket npm tokena (testdata/gen/golden.mjs). Versi Go harus memberi hasil yang sama persis,
-// termasuk pesan error.
+// golden.json dibuat oleh testdata/gen/golden.mjs (lihat docs/pengembangan.md). Hasil fungsi harus sama persis
+// dengan fixture, termasuk pesan error.
 
 type goldenCase struct {
 	Fn   string            `json:"fn"`
@@ -56,7 +56,7 @@ func TestGolden(t *testing.T) {
 	for _, c := range cases {
 		a0 := argString(c, 0)
 		var got any
-		var gotErr error // buat fungsi yang melempar error di versi npm
+		var gotErr error // buat fungsi yang mengembalikan error
 		throws := false
 		switch c.Fn {
 		case "validateToken":

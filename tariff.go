@@ -43,7 +43,7 @@ var tariffByCode = func() map[string]TariffClass {
 	return m
 }()
 
-// ListTariffClasses mengembalikan semua golongan tarif (salinan, urutan sama dengan versi npm).
+// ListTariffClasses mengembalikan semua golongan tarif (salinan, urutan tetap).
 func ListTariffClasses() []TariffClass { return append([]TariffClass(nil), tariffList...) }
 
 var tariffKeyStrip = regexp.MustCompile(`[` + jsSpaceClass + `\-]`)

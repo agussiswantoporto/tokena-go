@@ -16,6 +16,7 @@ Panduan per topik. Daftar lengkap tipe dan fungsi ada di [pkg.go.dev](https://pk
 - [Logo PLN](#logo-pln)
 - [Penanganan error](#penanganan-error)
 - [Contoh: form isi token di aplikasi PPOB](#contoh-form-isi-token-di-aplikasi-ppob)
+- [Tanya jawab](#tanya-jawab)
 
 ## Install
 
@@ -129,7 +130,7 @@ t2, _ := tokena.ParseTariff("R1M 900") // t2.RTM == true (Rumah Tangga Mampu)
 t3, _ := tokena.ParseTariff("I3/TM 2,5 kVA") // t3.PowerVA == 2500
 
 cls, ok := tokena.GetTariffClass("r-1") // kode dibersihkan: huruf besar, tanpa spasi dan strip
-all := tokena.ListTariffClasses()       // 19 golongan, urutan sama dengan versi npm
+all := tokena.ListTariffClasses()       // 19 golongan, urutan tetap
 label, err := tokena.FormatPower(1300)  // "1.300 VA"
 ```
 
@@ -158,7 +159,7 @@ http.HandleFunc("/pln.svg", func(w http.ResponseWriter, r *http.Request) {
 
 ## Penanganan error
 
-Tidak ada fungsi yang `panic`. Semua mengembalikan `error` dengan pesan Bahasa Indonesia yang sama dengan versi npm:
+Tidak ada fungsi yang `panic`. Semua mengembalikan `error` dengan pesan Bahasa Indonesia:
 
 ```go
 if err := tokena.ValidateMeterNumber(input); err != nil {
@@ -180,3 +181,17 @@ func handleCek(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "%s: %s", target.Label, target.Formatted)
 }
 ```
+
+## Tanya jawab
+
+**Apakah paket ini mengecek token ke PLN?**
+Tidak. Paket ini hanya mengecek bentuk (panjang, isi angka, bukan angka yang sama semua). Keabsahan token dan nomor meter hanya bisa dipastikan lewat PLN atau penyedia pembayaran.
+
+**Kenapa nomor yang digitnya sama semua ditolak?**
+Nomor seperti `11111111111` hampir pasti salah ketik atau data dummy, jadi ditolak supaya form lebih bersih.
+
+**Apakah generator aman buat keperluan keamanan?**
+Tidak. Generator memakai `math/rand` dan hasilnya hanya buat testing atau seeding, bukan token PLN asli.
+
+**Kenapa `Tariff.PowerVA` bertipe `float64`?**
+Nilainya bilangan bulat, tetapi `float64` aman buat angka yang sangat besar tanpa error konversi. `0` berarti daya nggak ada di teks.

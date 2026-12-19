@@ -2,9 +2,6 @@
 // nomor meter, dan ID pelanggan PLN Indonesia, plus data golongan tarif. Tanpa dependency di luar pustaka
 // standar Go.
 //
-// Ini adalah port Go dari paket npm tokena (https://www.npmjs.com/package/tokena) dengan perilaku yang
-// sama. Hasilnya diuji terhadap ratusan kasus dari paket npm aslinya, termasuk pesan error.
-//
 // # Langsung gas
 //
 //	tokena.IsValidToken("1234-5678-9012-3456-7890") // true
@@ -39,11 +36,10 @@
 //
 // # Error
 //
-// Tidak ada fungsi yang panic. Semua mengembalikan error dengan pesan Bahasa Indonesia yang sama dengan
-// versi npm.
+// Tidak ada fungsi yang panic. Semua mengembalikan error dengan pesan Bahasa Indonesia.
 //
 // # Dokumentasi lain
 //
 // Panduan per topik ada di folder docs/ (https://github.com/agussiswantoporto/tokena-go/tree/main/docs):
-// panduan.md dan migrasi-dari-npm.md.
+// panduan.md (cara pakai lengkap) dan pengembangan.md (struktur proyek dan alur rilis).
 package tokena

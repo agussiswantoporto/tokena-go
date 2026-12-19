@@ -7,7 +7,7 @@
 ![license](https://img.shields.io/github/license/agussiswantoporto/tokena-go.svg)
 [![Saweria](https://img.shields.io/badge/Saweria-Traktir_Kopi-FAA307?style=flat)](https://saweria.co/agussiswantome)
 
-Port Go dari paket npm [`tokena`](https://www.npmjs.com/package/tokena) dengan perilaku yang sama. Hasilnya diuji terhadap 898 kasus dari paket npm aslinya (`golden_test.go`), termasuk pesan error.
+Diuji dengan 898 kasus uji (`golden_test.go`), termasuk pesan error.
 
 ```bash
 go get github.com/agussiswantoporto/tokena-go
@@ -43,7 +43,7 @@ tokena.ExtractTokens("Token: 1234-5678-9012-3456-7890 terima kasih") // ["123456
 | `TokenDenominations`, `IsStandardDenomination` | Nominal token yang umum dijual |
 | `PLNIcon`, `PLNIconSVG` | Logo PLN (SVG, ter-embed di binary) |
 
-Semua fungsi mengembalikan `error` (bukan panic) dengan pesan Bahasa Indonesia yang sama dengan versi npm.
+Semua fungsi mengembalikan `error` (bukan panic) dengan pesan Bahasa Indonesia.
 
 Panjang digit: token 20, nomor meter 11, ID pelanggan 12. Pemisah (spasi, strip, titik, kurung) dibersihkan otomatis.
 
@@ -53,8 +53,14 @@ Panjang digit: token 20, nomor meter 11, ID pelanggan 12. Pemisah (spasi, strip,
 | --- | --- |
 | [Referensi API di pkg.go.dev](https://pkg.go.dev/github.com/agussiswantoporto/tokena-go) | Semua tipe, fungsi, opsi, dan contoh yang bisa dijalankan |
 | [Panduan](docs/panduan.md) | Cara pakai lengkap per topik, dengan contoh |
-| [Migrasi dari versi npm](docs/migrasi-dari-npm.md) | Perbedaan API dengan paket npm `tokena` |
+| [Pengembangan](docs/pengembangan.md) | Struktur proyek, cara menjalankan test, fixture, dan alur rilis |
 | [CHANGELOG](https://github.com/agussiswantoporto/tokena-go/blob/main/CHANGELOG.md) | Riwayat perubahan |
+
+## Kompatibilitas
+
+- **Go** 1.21 atau lebih baru.
+- **Platform** Linux, macOS, dan Windows (tanpa cgo).
+- **Dependency** hanya pustaka standar Go.
 
 ## Buat ngoprek
 
@@ -65,7 +71,7 @@ go vet ./...
 go test ./...
 ```
 
-Fixture `testdata/golden.json` dibuat dari paket npm aslinya: `cd testdata/gen && npm i && node golden.mjs`.
+Struktur proyek, fixture uji, dan alur rilis ada di [docs/pengembangan.md](docs/pengembangan.md).
 
 ## Mau nyumbang?
 

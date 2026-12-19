@@ -86,7 +86,7 @@ type Tariff struct {
 	Class TariffClass
 	// RTM bernilai true kalau kode berakhiran M (mis. R1M = Rumah Tangga Mampu).
 	RTM bool
-	// PowerVA adalah daya dalam VA (bilangan bulat, disimpan sebagai float64 supaya sama dengan versi npm),
+	// PowerVA adalah daya dalam VA (bilangan bulat, disimpan sebagai float64 supaya aman buat angka yang sangat besar),
 	// 0 kalau nggak ada di teks.
 	PowerVA float64
 	// PowerLabel adalah daya yang rapi buat ditampilin, mis. "1.300 VA". Kosong kalau nggak ada daya.

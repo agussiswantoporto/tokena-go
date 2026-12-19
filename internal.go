@@ -6,10 +6,10 @@ import (
 	"strings"
 )
 
-// jsSpace adalah himpunan spasi putih seperti \s dan String#trim di JavaScript.
+// jsSpace adalah himpunan spasi putih Unicode (termasuk NBSP dan BOM) yang dibersihkan dari input.
 const jsSpace = "\t\n\v\f\r \u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff"
 
-// jsSpaceClass adalah isi kelas karakter regexp yang setara \s di JavaScript (RE2 cuma ASCII).
+// jsSpaceClass adalah isi kelas karakter regexp buat spasi putih Unicode yang sama (\s di regexp Go cuma ASCII).
 const jsSpaceClass = `\t\n\v\f\r \x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}`
 
 func jsTrim(s string) string { return strings.Trim(s, jsSpace) }
