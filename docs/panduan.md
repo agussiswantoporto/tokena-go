@@ -16,6 +16,7 @@ Panduan per topik. Daftar lengkap tipe dan fungsi ada di [pkg.go.dev](https://pk
 - [Logo PLN](#logo-pln)
 - [Penanganan error](#penanganan-error)
 - [Contoh: form isi token di aplikasi PPOB](#contoh-form-isi-token-di-aplikasi-ppob)
+- [Referensi](#referensi)
 - [Tanya jawab](#tanya-jawab)
 
 ## Install
@@ -181,6 +182,10 @@ func handleCek(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "%s: %s", target.Label, target.Formatted)
 }
 ```
+
+## Referensi
+
+Sumber ilmu dan data yang dipakai ada di [referensi](referensi.md).
 
 ## Tanya jawab
 

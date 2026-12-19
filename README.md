@@ -53,8 +53,21 @@ Panjang digit: token 20, nomor meter 11, ID pelanggan 12. Pemisah (spasi, strip,
 | --- | --- |
 | [Referensi API di pkg.go.dev](https://pkg.go.dev/github.com/agussiswantoporto/tokena-go) | Semua tipe, fungsi, opsi, dan contoh yang bisa dijalankan |
 | [Panduan](docs/panduan.md) | Cara pakai lengkap per topik, dengan contoh |
+| [Referensi dan sumber data](docs/referensi.md) | Dari mana data, standar, dan aturannya berasal |
 | [Pengembangan](docs/pengembangan.md) | Struktur proyek, cara menjalankan test, fixture, dan alur rilis |
 | [CHANGELOG](https://github.com/agussiswantoporto/tokena-go/blob/main/CHANGELOG.md) | Riwayat perubahan |
+
+## Referensi
+
+Sumber ilmu dan data yang dipakai. Rincian tambahan (mis. tabel logo dan golongan tarif) ada di [docs/referensi.md](docs/referensi.md).
+
+- [Let's demystify that 20-digit utility token (Part 1)](https://mwangi-patrick.medium.com/lets-demystify-that-20-digit-utility-token-part-1-74c85eebbac4): format token 20 digit dalam 5 kelompok 4 digit.
+- [Let's demystify that 20-digit utility token (Part 2)](https://medium.com/codex/lets-demystify-that-20-digit-utility-token-part-2-64ca45f4b88b): isi token (class, subclass, TID, nominal, CRC) yang terenkripsi, jadi nggak bisa diverifikasi dari luar.
+- [Cryptorefills: How to use a PLN prepaid electricity token](https://www.cryptorefills.com/en/help/mobile-top-ups/how-to-redeem-pln-electricity): cara input token di meter dan call center PLN 123.
+- [EcoFlow: How to check your electricity meter number](https://www.ecoflow.com/za/blog/how-to-check-my-electricity-meter-number): nomor referensi meter STS (11 atau 13 digit).
+- [PLN Batam: Penyesuaian Tarif Tenaga Listrik (Okt-Des 2025)](https://www.plnbatam.com/wp-content/uploads/2026/02/TARIF-PLN-BATAM-TW4-2025-Tampilan-Website.pdf): nama dan batas daya golongan tarif (R-1/TR sampai P-3/TR, Layanan Khusus). Tarif Batam bisa beda dari tarif nasional, dipakai hanya buat nama golongan dan gambaran daya.
+- [Wikimedia Commons: Logo PLN (cropped).svg](https://commons.wikimedia.org/wiki/File:Logo_PLN_(cropped).svg): sumber file logo di folder `icons/`.
+- [Saweria](https://saweria.co/agussiswantome): dukungan buat proyek ini.
 
 ## Kompatibilitas
 
